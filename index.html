@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Engineering Lab 3 - Form Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Web Engineering Lab 3</h1>
+            <p>Advanced Form Validation with JavaScript</p>
+        </div>
+        
+       <!-- <div class="task-summary">
+            <h3>✅ Lab Tasks Implemented:</h3>
+            <div class="tasks-grid">
+                <div class="task-card task1">
+                    <div class="task-number">1</div>
+                    <div class="task-title">Real-Time Field Validation</div>
+                </div>
+                <div class="task-card task2">
+                    <div class="task-number">2</div>
+                    <div class="task-title">Password Confirmation</div>
+                </div>
+                <div class="task-card task3">
+                    <div class="task-number">3</div>
+                    <div class="task-title">Phone Number Regex</div>
+                </div>
+                <div class="task-card task4">
+                    <div class="task-number">4</div>
+                    <div class="task-title">Conditional Required Fields</div>
+                </div>
+                <div class="task-card task5">
+                    <div class="task-number">5</div>
+                    <div class="task-title">Success Simulation</div>
+                </div>
+            </div>
+        </div> -->
+        
+        <form id="registrationForm" class="form-container">
+            <!-- TASK 1: Real-Time Validation Fields -->
+            <div class="form-section">
+                <h3>Basic Information</h3>
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name">
+                    <span class="error" id="nameError"></span>
+                    <div class="hint">Minimum 3 characters required</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="university@.edu.pk">
+                    <span class="error" id="emailError"></span>
+                    <div class="hint">Must be a valid email format</div>
+                </div>
+                
+                <!-- TASK 3: Phone Number Validation -->
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890">
+                    <span class="error" id="phoneError"></span>
+                    <div class="hint">US format: (123) 456-7890 or 123-456-7890</div>
+                </div>
+                
+                <!-- Age Selection -->
+                <div class="form-group">
+                    <label for="age">Age Group *</label>
+                    <select id="age" name="age">
+                        <option value="">Select your age group</option>
+                        <option value="under18">Under 18</option>
+                        <option value="18-30">18 - 30 years</option>
+                        <option value="31-50">31 - 50 years</option>
+                        <option value="over50">Over 50 years</option>
+                    </select>
+                    <span class="error" id="ageError"></span>
+                </div>
+            </div>
+            
+            <!-- TASK 2: Password Section -->
+            <div class="form-section">
+                <h3>Account Security</h3>
+                <div class="password-group">
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" placeholder="Create a strong password">
+                        <span class="error" id="passwordError"></span>
+                        <div class="password-strength">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Password strength</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" 
+                               placeholder="Re-enter your password">
+                        <span class="error" id="confirmPasswordError"></span>
+                    </div>
+                    
+                    <div class="requirements">
+                        <h4>Password Requirements:</h4>
+                        <ul>
+                            <li id="req-length">At least 8 characters</li>
+                            <li id="req-uppercase">One uppercase letter</li>
+                            <li id="req-lowercase">One lowercase letter</li>
+                            <li id="req-number">One number</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Interests Section -->
+            <div class="form-section">
+                <h3>Preferences</h3>
+                <div class="form-group">
+                    <label>Interests (Select at least one) *</label>
+                    <div class="checkbox-grid">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tech" name="interests" value="tech">
+                            <label for="tech">Technology</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sports" name="interests" value="sports">
+                            <label for="sports">Sports</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="music" name="interests" value="music">
+                            <label for="music">Music</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="reading" name="interests" value="reading">
+                            <label for="reading">Reading</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="travel" name="interests" value="travel">
+                            <label for="travel">Travel</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cooking" name="interests" value="cooking">
+                            <label for="cooking">Cooking</label>
+                        </div>
+                    </div>
+                    <span class="error" id="interestsError"></span>
+                </div>
+            </div>
+            
+            <!-- TASK 4: Conditional Bio Field -->
+            <div class="form-section">
+                <h3>Additional Information</h3>
+                <div class="form-group">
+                    <label for="bio">Short Bio 
+                        <span class="conditional-star" id="bioRequired">*</span>
+                        <span class="conditional-text" id="bioCondition">(Required if over 50)</span>
+                    </label>
+                    <textarea id="bio" name="bio" rows="4" 
+                              placeholder="Tell us about yourself..."></textarea>
+                    <div class="char-counter">
+                        <span id="charCount">0</span>/200 characters
+                    </div>
+                    <span class="error" id="bioError"></span>
+                </div>
+            </div>
+            
+            <!-- Form Buttons -->
+            <div class="form-buttons">
+                <button type="submit" class="btn-primary">
+                    <span class="btn-text">Submit Registration</span>
+                    <span class="btn-icon">✓</span>
+                </button>
+                <button type="reset" class="btn-secondary">Clear Form</button>
+            </div>
+            
+            <!-- TASK 5: Success Message -->
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">🎉</div>
+                <h3>Registration Successful!</h3>
+                <p>Thank you for registering. Your information has been submitted successfully.</p>
+                <p class="success-timer">Redirecting in <span id="countdown">5</span> seconds...</p>
+            </div>
+        </form>
+        
+        <div class="footer">
+            <div class="lab-info">
+                <div class="info-item">
+                    <span class="info-label">Lab:</span>
+                    <span class="info-value">Web Engineering Lab 3</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Student:</span>
+                    <span class="info-value">Tayyaba Shakoor</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Reg No:</span>
+                    <span class="info-value">B23F0053SE082</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Section:</span>
+                    <span class="info-value">Blue</span>
+                </div>
+            </div>
+            <p class="timestamp" id="currentDateTime"></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
